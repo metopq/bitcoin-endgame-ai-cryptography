@@ -1,6 +1,6 @@
 # 08 — Structured Research Questions (35 Open Scientific Questions)
 
-This research agenda defines **35 formal questions** organized across five domains to guide Stages 2–5 of the `bitcoin-endgame-ai-cryptography` program.
+This research agenda defines **35 formal questions** organized across five domains to guide future research modules of the `bitcoin-endgame-ai-cryptography` program.
 
 ---
 

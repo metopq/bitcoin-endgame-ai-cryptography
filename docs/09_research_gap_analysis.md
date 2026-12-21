@@ -1,6 +1,6 @@
 # 09 — Research Gap Analysis & Multi-Stage Roadmap
 
-**Purpose:** Rigorously distinguish what is **verified** in December 2026 from what remains **unverified, missing from public literature, or blocked by engineering bottlenecks**—and map each gap to Stages 2–5.
+**Purpose:** Rigorously distinguish what is **verified** in December 2026 from what remains **unverified, missing from public literature, or blocked by engineering bottlenecks**—and map each gap to future research modules.
 
 ---
 
@@ -17,18 +17,18 @@
 
 ---
 
-## 2. Stage 1 Primary-Source Verification Boundaries (Transparent Disclosure)
+## 2. initial Primary-Source Verification Boundaries (Transparent Disclosure)
 
-To maintain strict scientific integrity, the following specific items could not be retrieved in full during Stage 1's automated audit and are queued for local verification in Stage 2:
-1. **`bitcoin/bitcoin/src/script/interpreter.cpp`:** Truncated at 49,152 bytes during remote raw fetch; full opcode-execution and 520-byte stack-limit audit will be executed against a local shallow clone in Stage 2.
+To maintain strict scientific integrity, the following specific items could not be retrieved in full during initial's automated audit and are queued for local verification in follow-on analysis:
+1. **`bitcoin/bitcoin/src/script/interpreter.cpp`:** Truncated at 49,152 bytes during remote raw fetch; full opcode-execution and 520-byte stack-limit audit will be executed against a local shallow clone in follow-on analysis.
 2. **Exact primary Randstorm BTC-at-risk total:** Confirmed affected wallet families (2011–2015 BitcoinJS `Math.random()` fallback) via Kaspersky (Nov 2023), while exact aggregate USD/BTC exposure from Unciphered's private report remains unverified from a primary PDF.
 3. **Full per-vendor CVE enumeration for Minerva (2019):** Core attack mechanics (bit-length timing → HNP/LLL lattice recovery in 10k–25k sigs) verified directly from `minerva.crocs.fi.muni.cz`; vendor-by-vendor CVE catalog omitted to avoid unverified assertions.
 
 ---
 
-## 3. Roadmap for Stages 2–5
+## 3. Roadmap for future research modules
 
-- **Stage 2 — Neural vs. Classical Cryptanalysis Benchmark:** Reproducible Python harness testing neural distinguishers against reduced-round toy ARX/Feistel ciphers vs. full-round `SHA-256` avalanche baselines.
-- **Stage 3 — Post-Quantum Bitcoin Throughput & Witness Simulator:** Exact block-weight, fee-market, and UTXO migration-day simulator comparing `ECDSA`, `BIP-340`, `FN-DSA`, `ML-DSA`, `SLH-DSA`, and `SHRINCS`.
-- **Stage 4 — Wallet Implementation & Entropy Audit Toolkit:** Static/dynamic test suite for CSPRNG entropy quality, RFC 6979 / BIP-340 nonce determinism, and `Dark Skippy`-style covert channel detection.
-- **Stage 5 — Governance & Migration Stress-Testing Framework:** Quantitative game-theoretic modeling of BIP-360, BIP-361, and Hourglass V2 under varying CRQC arrival curves.
+- **follow-on analysis — Neural vs. Classical Cryptanalysis Benchmark:** Reproducible Python harness testing neural distinguishers against reduced-round toy ARX/Feistel ciphers vs. full-round `SHA-256` avalanche baselines.
+- **Track A — Post-Quantum Bitcoin Throughput & Witness Simulator:** Exact block-weight, fee-market, and UTXO migration-day simulator comparing `ECDSA`, `BIP-340`, `FN-DSA`, `ML-DSA`, `SLH-DSA`, and `SHRINCS`.
+- **Track B — Wallet Implementation & Entropy Audit Toolkit:** Static/dynamic test suite for CSPRNG entropy quality, RFC 6979 / BIP-340 nonce determinism, and `Dark Skippy`-style covert channel detection.
+- **Track C — Governance & Migration Stress-Testing Framework:** Quantitative game-theoretic modeling of BIP-360, BIP-361, and Hourglass V2 under varying CRQC arrival curves.

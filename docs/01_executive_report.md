@@ -1,7 +1,7 @@
 # 01 — Executive Research Report: Bitcoin Cryptographic Security Under AI, Mathematical & Quantum Threats
 
 **Date:** December 2026  
-**Scope:** Stage 1 Global Research & Cryptographic Intelligence  
+**Scope:** Global Research & Cryptographic Intelligence  
 **Epistemic Tags:** `[PROVEN]` | `[DEMONSTRATED]` | `[THEORETICAL]` | `[SPECULATIVE]`
 
 ---

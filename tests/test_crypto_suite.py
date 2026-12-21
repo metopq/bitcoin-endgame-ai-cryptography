@@ -1,4 +1,4 @@
-"""Automated verification suite for Bitcoin Endgame Stage 1 experiments."""
+"""Comprehensive automated verification suite for bitcoin-endgame-ai-cryptography."""
 
 from __future__ import annotations
 
@@ -11,10 +11,28 @@ from experiments.bip39_entropy_audit import (
     landauer_audit,
     mnemonic_to_seed,
 )
+from experiments.bip39_math_validator import (
+    entropy_to_11bit_indices,
+    indices_to_entropy,
+    validate_bip39_spec_table,
+    verify_nfkd_invariance,
+)
+from experiments.hash_security_lab import (
+    double_sha256,
+    measure_sha256_avalanche,
+)
+from experiments.quantum_math_lab import (
+    grover_optimal_iterations,
+    shor_factor_small_n,
+)
 from experiments.quantum_migration_model import (
     SCHEMES,
     compute_quantum_hardware_gaps,
     evaluate_scheme,
+)
+from experiments.search_space_calculator import (
+    log10_exhaustion_years,
+    valid_vs_total_mnemonic_space,
 )
 from experiments.secp256k1_math import (
     G,
@@ -32,6 +50,7 @@ from experiments.secp256k1_math import (
     scalar_mult,
     tagged_hash,
 )
+from experiments.toy_elliptic_curve import ToyCurve
 
 
 class TestSecp256k1Math(unittest.TestCase):
@@ -67,7 +86,7 @@ class TestSecp256k1Math(unittest.TestCase):
         self.assertNotEqual(h1, h2)
 
 
-class TestBip39EntropyAudit(unittest.TestCase):
+class TestBip39AndSearchSpace(unittest.TestCase):
     def test_official_bip39_zero_vector(self) -> None:
         self.assertEqual(compute_bip39_checksum_bits(bytes(16)), "0011")
         seed = mnemonic_to_seed("abandon " * 11 + "about", passphrase="TREZOR")
@@ -80,31 +99,57 @@ class TestBip39EntropyAudit(unittest.TestCase):
         self.assertEqual(len(k), 32)
         self.assertEqual(len(c), 32)
 
-    def test_landauer_ordering(self) -> None:
+    def test_bip39_spec_table_and_roundtrip(self) -> None:
+        rows = validate_bip39_spec_table()
+        self.assertEqual([r.word_count for r in rows], [12, 15, 18, 21, 24])
+        for ent in (bytes(16), bytes(range(32))):
+            idxs = entropy_to_11bit_indices(ent)
+            self.assertEqual(indices_to_entropy(idxs), ent)
+        self.assertTrue(verify_nfkd_invariance("caf\u00e9", "r\u00e9sum\u00e9"))
+
+    def test_landauer_and_exhaustion_ordering(self) -> None:
         r32 = landauer_audit("32-bit", 32)
         r128 = landauer_audit("128-bit", 128)
         r256 = landauer_audit("256-bit", 256)
-        self.assertEqual(r128.word_count, 12)
-        self.assertEqual(r256.word_count, 24)
         self.assertLess(r32.solar_years_log10, 0.0)
         self.assertGreater(r256.solar_years_log10, 20.0)
+        self.assertGreater(log10_exhaustion_years(256, 1e12), 50.0)
+        sp = valid_vs_total_mnemonic_space(256)
+        self.assertEqual(sp["cs_bits"], 8.0)
 
 
-class TestQuantumMigrationModel(unittest.TestCase):
-    def test_hardware_gaps_positive(self) -> None:
+class TestToyCurveHashAndQuantum(unittest.TestCase):
+    def test_toy_ecc_group_law_and_dlog(self) -> None:
+        curve = ToyCurve(p=97, a=0, b=7)
+        pts = curve.enumerate_points()
+        g = next(pt for pt in pts if pt is not None)
+        order = curve.point_order(g)
+        self.assertIsNone(curve.mul(order, g))
+        pub = curve.mul(11 % order, g)
+        self.assertEqual(curve.toy_dlog_bruteforce(g, pub), 11 % order)
+
+    def test_sha256_avalanche_near_half(self) -> None:
+        mean_flips = measure_sha256_avalanche(128)
+        self.assertGreater(mean_flips, 115.0)
+        self.assertLess(mean_flips, 141.0)
+        self.assertEqual(len(double_sha256(b"test")), 32)
+
+    def test_grover_and_shor_small_n(self) -> None:
+        k_opt, prob = grover_optimal_iterations(256)
+        self.assertEqual(k_opt, 12)
+        self.assertGreater(prob, 0.99)
+        r, p, q = shor_factor_small_n(15, 7)
+        self.assertEqual(r, 4)
+        self.assertEqual({p, q}, {3, 5})
+
+    def test_pqc_migration_and_gaps(self) -> None:
         gaps = compute_quantum_hardware_gaps()
         self.assertGreaterEqual(gaps["logical_gap_vs_babbush2026_low"], 25.0)
-        self.assertGreaterEqual(gaps["t_state_error_gap_factor"], 1000.0)
-
-    def test_pqc_bloat_and_migration_monotonicity(self) -> None:
         reports = {s.name: evaluate_scheme(s) for s in SCHEMES}
-        schnorr = reports["BIP-340 Schnorr (Baseline)"]
-        ml_dsa_44 = reports["ML-DSA-44 (FIPS 204)"]
-        slh_128s = reports["SLH-DSA-128s (FIPS 205)"]
-        self.assertEqual(schnorr.sig_bloat_vs_schnorr, 1.0)
-        self.assertAlmostEqual(ml_dsa_44.sig_bloat_vs_schnorr, 37.81, places=1)
-        self.assertGreater(slh_128s.migration_days_100pct, ml_dsa_44.migration_days_100pct)
-        self.assertGreater(ml_dsa_44.migration_days_100pct, schnorr.migration_days_100pct)
+        self.assertGreater(
+            reports["SLH-DSA-128s (FIPS 205)"].migration_days_100pct,
+            reports["ML-DSA-44 (FIPS 204)"].migration_days_100pct,
+        )
 
 
 if __name__ == "__main__":

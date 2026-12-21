@@ -1,1 +1,1 @@
-"""Zero-dependency cryptographic verification experiments for Bitcoin Endgame Stage 1."""
+"""Zero-dependency cryptographic verification experiments for Bitcoin Endgame initial."""

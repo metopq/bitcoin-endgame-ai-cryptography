@@ -1,9 +1,9 @@
 # BITCOIN ENDGAME: AI, Mathematical & Quantum Threats to Bitcoin Cryptography
 
-[![Stage 1: Complete](https://img.shields.io/badge/Stage%201-Global%20Research%20Complete-00C853?style=for-the-badge)](docs/01_executive_report.md)
-[![CI Tests](https://img.shields.io/badge/Python%203.10%2B-Zero%20Dependencies-3776AB?style=for-the-badge&logo=python&logoColor=white)](experiments/)
+[![Research: Verified](https://img.shields.io/badge/Research-Primary--Source%20Verified-00C853?style=for-the-badge)](docs/01_executive_report.md)
+[![Python 3.10+](https://img.shields.io/badge/Python%203.10%2B-Zero%20Dependencies-3776AB?style=for-the-badge&logo=python&logoColor=white)](experiments/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
-[![Status: Primary-Source Verified](https://img.shields.io/badge/Verified-Dec%202026%20Primary%20Sources-111111?style=for-the-badge)](docs/10_bibliography.md)
+[![Standards: Dec 2026](https://img.shields.io/badge/Verified-December%202026-111111?style=for-the-badge)](docs/10_bibliography.md)
 
 > **Central Research Question:** Could increasingly advanced artificial intelligence, fault-tolerant quantum computers, mathematical breakthroughs, or new computational techniques compromise Bitcoin's cryptographic security—and how can Bitcoin defend itself?
 
@@ -11,7 +11,7 @@
 
 ## Executive Verdict (December 2026)
 
-| Threat Vector | Epistemic Status | Target Primitive / Layer | Practical Threat Today (2026) | Realistic Horizon | Primary Defense |
+| Threat Vector | Epistemic Status | Target Primitive / Layer | Practical Threat Today | Realistic Horizon | Primary Defense |
 | :--- | :---: | :--- | :---: | :--- | :--- |
 | **Implementation / PRNG / Nonce Bugs** | `[PROVEN]` | Wallet RNG, ECDSA nonces, side channels | **CRITICAL (Active since 2010)** | Ongoing | RFC 6979, BIP-340, CSPRNG, constant-time `libsecp256k1` |
 | **AI Automated Vulnerability Discovery** | `[PROVEN]` | Wallet firmware, C/C++ consensus & signing code | **HIGH (Active 2024–2026)** | Immediate | AI-assisted defensive auditing, formal verification, fuzzing |
@@ -20,96 +20,66 @@
 | **Quantum Grover's Algorithm (SHA-256)** | `[THEORETICAL]` | PoW mining, `HASH160` / `HASH256` preimage | **NONE** | Impractical (sequential depth) | Quadratic-only speedup ($2^{256} \to 2^{128}$ sequential ops) |
 | **BIP-39 12-Word / 24-Word Brute Force** | `[PROVEN]` *(secure)* | 128-bit & 256-bit CSPRNG seeds | **NONE** | Thermodynamically infeasible | Proper CSPRNG entropy + optional BIP-39 passphrase |
 
-**Core Conclusion:** Across 17 years of public adversarial scrutiny and 2024–2026 frontier AI breakthroughs (AlphaProof, AlphaEvolve, Claude Mythos Preview, OpenAI Codex Security, Google Big Sleep), **zero** AI or mathematical attacks have weakened full-round SHA-256 or `secp256k1` ECDLP. Every historical Bitcoin cryptographic loss stemmed from **implementation, PRNG, nonce, or side-channel failures**—precisely the surface where autonomous AI vulnerability discovery agents now operate at scale. Meanwhile, **fault-tolerant quantum computing** remains the only known mathematical threat capable of breaking Bitcoin's elliptic-curve signatures in polynomial time, placing roughly **6.26M+ BTC (>30–34% of supply)**—including **~1.72M BTC in dormant early P2PK outputs**—under long-term long-exposure risk.
+---
+
+## Mathematical & Visual Highlights
+
+| Search-Space Exhaustion (Log-Log) | Educational Elliptic Curve $E(\mathbb{F}_{97})$ |
+| :---: | :---: |
+| ![Search-Space Exhaustion](figures/search_space_log_timescale.png) | ![Toy ECC](figures/toy_ecc_point_addition.png) |
+
+| Grover Amplitude Amplification | Post-Quantum Signature Size Bloat (Log Scale) |
+| :---: | :---: |
+| ![Grover Amplification](figures/grover_amplitude_amplification.png) | ![PQC Signature Bloat](figures/pqc_signature_size_log.png) |
 
 ---
 
-## Threat Landscape Architecture
+## Research Documentation Index (`docs/`)
 
-```mermaid
-flowchart TB
-    BTC["Bitcoin Cryptographic Stack"]
-    BTC --> H["Hash Layer<br/>SHA-256 & RIPEMD-160"]
-    BTC --> EC["Signature Layer<br/>secp256k1 (ECDSA & BIP-340 Schnorr)"]
-    BTC --> HD["Key & Wallet Layer<br/>BIP-39 / BIP-32 / BIP-44 / CSPRNG"]
-    BTC --> IMP["Implementation Layer<br/>Bitcoin Core, libsecp256k1, Hardware Wallets"]
-
-    Q["Fault-Tolerant Quantum Computer"] -. "Grover: 2^128 sequential<br/>(Impractical)" .-> H
-    Q == "Shor: Polynomial-time ECDLP<br/>(<=1,450 logical qubits, 2026 est.)" ==> EC
-
-    AI["Frontier AI & Automated Agents"] -. "Reduced-round / weak-param only<br/>(No full-round break)" .-> H
-    AI -. "No ECDLP progress" .-> EC
-    AI == "0-Day & Code Auditing<br/>(Big Sleep, Mythos, Codex Security)" ==> IMP
-
-    BUG["Historical Failures (2010-2024)<br/>Milk Sad, Randstorm, Android RNG, Dark Skippy"] == "Real-World Theft" ==> HD
-    BUG == "Nonce / Side-Channel Leaks" ==> IMP
-```
-
----
-
-## Epistemic Classification Standard
-
-Every scientific claim in this repository is tagged explicitly to prevent hype or conflation:
-
-- **`[PROVEN]`** — Mathematically established theorem, deployed consensus specification, or verified real-world CVE/exploit.
-- **`[DEMONSTRATED]`** — Empirically executed on reduced-round ciphers, weakened parameters, or proof-of-concept targets.
-- **`[THEORETICAL]`** — Valid mathematical or quantum attack model whose resource requirements remain infeasible on current hardware.
-- **`[SPECULATIVE]`** — Unverified extrapolation lacking a concrete mathematical reduction or experimental path.
-
----
-
-## Stage 1 Research Deliverables
-
-All 10 Stage 1 research reports are verified against primary repositories (`bitcoin/bips`, `bitcoin/bitcoin`, `bitcoin-core/secp256k1`, `trezor/python-mnemonic`), NIST standards (`FIPS 203/204/205`, `IR 8545/8547`), and peer-reviewed publications through **December 2026**:
-
-| # | Deliverable | File | Scope |
-| :-: | :--- | :--- | :--- |
-| 1 | **Executive Research Report** | [`docs/01_executive_report.md`](docs/01_executive_report.md) | Direct answers to all 8 central research questions & threat matrix |
-| 2 | **Complete Bitcoin Cryptographic Architecture** | [`docs/02_bitcoin_cryptographic_architecture.md`](docs/02_bitcoin_cryptographic_architecture.md) | SHA-256, RIPEMD-160, ECDSA, Schnorr, `secp256k1`, BIP-32/39/44, SegWit, Taproot |
-| 3 | **AI Threat Assessment** | [`docs/03_ai_threat_assessment.md`](docs/03_ai_threat_assessment.md) | Neural cryptanalysis, AlphaProof/AlphaEvolve, Claude Mythos, Big Sleep, ML SCA |
-| 4 | **Quantum Threat Assessment** | [`docs/04_quantum_threat_assessment.md`](docs/04_quantum_threat_assessment.md) | Shor/Grover resource estimates (2017–2026), Willow/Helios/Nighthawk, NIST PQC, BIP-360/361 |
-| 5 | **Satoshi Wallet Security Assessment** | [`docs/05_satoshi_wallet_security.md`](docs/05_satoshi_wallet_security.md) | P2PK coinbase, Patoshi pattern, exposed supply (~6.26M+ BTC), quantum governance |
-| 6 | **Historical Vulnerability Analysis** | [`docs/06_historical_vulnerability_analysis.md`](docs/06_historical_vulnerability_analysis.md) | 11 documented failures (2010–2024): PS3, Android RNG, Brainflayer, Milk Sad, Randstorm, Dark Skippy |
-| 7 | **Primary Source Database** | [`docs/07_primary_source_database.md`](docs/07_primary_source_database.md) | Direct code & spec audit of all 5 mandatory official sources |
-| 8 | **Research Questions (35)** | [`docs/08_research_questions.md`](docs/08_research_questions.md) | 35 formal open research questions across 5 cryptographic domains |
-| 9 | **Research Gap Analysis** | [`docs/09_research_gap_analysis.md`](docs/09_research_gap_analysis.md) | Known unknowns, hardware/algorithmic gaps, and Stages 2–5 roadmap |
-| 10 | **Primary Source Bibliography** | [`docs/10_bibliography.md`](docs/10_bibliography.md) | Categorized bibliography with direct URLs and publication dates |
+| # | Report | Focus |
+| :-: | :--- | :--- |
+| 01 | [`docs/01_executive_report.md`](docs/01_executive_report.md) | Direct answers to all 8 central research questions & threat matrix |
+| 02 | [`docs/02_bitcoin_cryptographic_architecture.md`](docs/02_bitcoin_cryptographic_architecture.md) | SHA-256, RIPEMD-160, ECDSA, Schnorr, `secp256k1`, BIP-32/39/44, SegWit, Taproot |
+| 03 | [`docs/03_ai_threat_assessment.md`](docs/03_ai_threat_assessment.md) | Neural cryptanalysis, AlphaProof/AlphaEvolve, Claude Mythos, Big Sleep, ML SCA |
+| 04 | [`docs/04_quantum_threat_assessment.md`](docs/04_quantum_threat_assessment.md) | Shor/Grover estimates (2017–2026), Willow/Helios/Nighthawk, NIST PQC, BIP-360/361 |
+| 05 | [`docs/05_satoshi_wallet_security.md`](docs/05_satoshi_wallet_security.md) | P2PK coinbase, Patoshi pattern, exposed supply (~6.26M+ BTC), governance dilemma |
+| 06 | [`docs/06_historical_vulnerability_analysis.md`](docs/06_historical_vulnerability_analysis.md) | 11 documented failures (2010–2024): PS3, Android RNG, Milk Sad, Randstorm, Dark Skippy |
+| 07 | [`docs/07_primary_source_database.md`](docs/07_primary_source_database.md) | Direct audit of `bitcoin/bips`, `bitcoin/bitcoin`, `libsecp256k1`, `trezor/python-mnemonic`, NIST |
+| 08 | [`docs/08_research_questions.md`](docs/08_research_questions.md) | 35 formal open research questions across 5 cryptographic domains |
+| 09 | [`docs/09_research_gap_analysis.md`](docs/09_research_gap_analysis.md) | Literature gaps, verification boundaries, and open research agenda |
+| 10 | [`docs/10_bibliography.md`](docs/10_bibliography.md) | Primary-source bibliography with direct URLs and publication dates |
+| 11 | [`docs/11_bip39_mathematics.md`](docs/11_bip39_mathematics.md) | Complete BIP-39 formulas (`CS=ENT/32`, `MS=(ENT+CS)/11`), 11-bit indexing, NFKD, PBKDF2 |
+| 12 | [`docs/12_mnemonic_12_vs_24_comparison.md`](docs/12_mnemonic_12_vs_24_comparison.md) | 12-word vs. 24-word classical, multi-target, and post-quantum comparison |
+| 13 | [`docs/13_search_space_mathematics.md`](docs/13_search_space_mathematics.md) | $2^{128}$ vs $2^{256}$ vs valid-checksum counts, guessing rates & Landauer bounds |
+| 14 | [`docs/14_elliptic_curve_mathematics.md`](docs/14_elliptic_curve_mathematics.md) | Finite fields, Weierstrass group law, point addition/doubling, toy curves |
+| 15 | [`docs/15_hash_function_security.md`](docs/15_hash_function_security.md) | SHA-256, double SHA-256, RIPEMD-160, HMAC, PBKDF2, hash vs. key recovery |
+| 16 | [`docs/16_quantum_mathematics.md`](docs/16_quantum_mathematics.md) | Shor's QFT/HSP, Grover rotation math, surface-code QEC, primitive impact matrix |
+| 17 | [`docs/17_ai_cryptanalysis_deep_dive.md`](docs/17_ai_cryptanalysis_deep_dive.md) | Six-discipline AI cryptanalysis, theorem proving, RNG & code auditing matrix |
+| 18 | [`docs/18_mathematical_references.md`](docs/18_mathematical_references.md) | Academic and cryptographic standards reference index |
 
 ---
 
 ## Reproducible Python Experiments (Zero Dependencies)
 
-All experiments run on standard **Python 3.10+** with **zero third-party dependencies** and use **strictly synthetic educational test keys** (never targeting or scanning real Bitcoin wallets):
+All scripts run on standard **Python 3.10+** with **zero third-party dependencies** using **strictly synthetic educational test data**:
 
 ```bash
-# 1. Verify secp256k1 constants, GLV endomorphism, and algebraic ECDSA nonce-reuse key recovery
-python3 experiments/secp256k1_math.py
-
-# 2. Audit BIP-39 128-bit vs 256-bit entropy, PBKDF2-HMAC-SHA512, and Landauer brute-force bounds
-python3 experiments/bip39_entropy_audit.py
-
-# 3. Simulate Shor qubit gaps (2026 hardware), Grover SHA-256 bounds, and NIST PQC UTXO migration days
-python3 experiments/quantum_migration_model.py
-
-# 4. Run the full automated verification suite
-python3 -m unittest discover -s tests -v
+python3 experiments/secp256k1_math.py          # Curve constants, GLV & synthetic nonce-reuse recovery
+python3 experiments/bip39_entropy_audit.py     # Official BIP-39 vector & Landauer bounds
+python3 experiments/bip39_math_validator.py    # CS/MS formulas, 11-bit packing & NFKD invariance
+python3 experiments/search_space_calculator.py # Exhaustion times & checksum-space ratio
+python3 experiments/toy_elliptic_curve.py      # Small prime-field curves (p=17, 97) & toy ECDLP
+python3 experiments/hash_security_lab.py       # SHA-256 avalanche, HASH256, HMAC, PBKDF2 & birthday bound
+python3 experiments/quantum_math_lab.py        # Grover probability curve & Shor analog (N=15)
+python3 experiments/quantum_migration_model.py # 2026 quantum gaps & NIST PQC 4M-WU migration days
+python3 -m unittest discover -s tests -v       # Full automated verification suite
 ```
 
 ---
 
 ## Ethical & Security Policy
 
-This project is strictly a **defensive, analytical, and educational cryptographic research initiative**. It does **not** contain wallet scanners, live private-key search tools, or targeting logic for real Bitcoin addresses or Satoshi-era UTXOs.
-
----
-
-## Project Roadmap
-
-- **Stage 1 (Current):** Global Research, Primary Source Audit & Reproducible Mathematical Benchmarks
-- **Stage 2:** Classical vs. Neural Cryptanalysis Benchmark Harness (Reduced-Round Toy Primitives)
-- **Stage 3:** Post-Quantum Signature Verification & Witness Weight Simulator (`ML-DSA`, `SLH-DSA`, `FN-DSA`, `SHRINCS`)
-- **Stage 4:** Automated Wallet Implementation & Constant-Time Side-Channel Audit Suite
-- **Stage 5:** Bitcoin Post-Quantum Migration & Governance Stress-Testing Framework
+This repository is strictly a **defensive, analytical, and educational cryptographic research project**. It contains **no** wallet scanners, live private-key search tools, or targeting logic for real Bitcoin addresses.
 
 ---
 

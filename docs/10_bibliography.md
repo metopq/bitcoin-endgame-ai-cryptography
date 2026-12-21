@@ -1,6 +1,6 @@
 # 10 — Primary Source Bibliography
 
-All URLs and publication dates below were verified directly during Stage 1 research (December 2026).
+All URLs and publication dates below were verified directly during initial research (December 2026).
 
 ---
 
