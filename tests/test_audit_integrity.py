@@ -24,9 +24,9 @@ class TestAuditIntegrity(unittest.TestCase):
             for url in MANDATORY_PRIMARY_URLS:
                 self.assertIn(url, content, f"Missing {url} in {doc}")
 
-    def test_all_seven_modular_experiment_runners(self) -> None:
+    def test_all_eight_modular_experiment_runners(self) -> None:
         runners = sorted((ROOT / "experiments").glob("*/run.py"))
-        self.assertEqual(len(runners), 7)
+        self.assertEqual(len(runners), 8)
         for runner in runners:
             proc = subprocess.run(
                 [sys.executable, str(runner)],

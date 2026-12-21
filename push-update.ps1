@@ -24,7 +24,7 @@ if (Test-Path "data/verified_repositories.json") { Remove-Item "data/verified_re
 if (Test-Path "data/historical_vulnerabilities.json") { Remove-Item "data/historical_vulnerabilities.json" -Force }
 
 git add -A
-git commit -m "fix(audit): repair Windows PowerShell 5.1 scripts, add PowerShell guide, execution logs, and final audit reports"
+git commit -m "docs(attack-surface): add comprehensive 42-method Bitcoin key and seed phrase attack-surface research, lab, and tests"
 git -c credential.helper= -c credential.helper=manager push -u origin main
 
 Write-Host "[SUCCESS] Pushed verified release to https://github.com/$RepoOwner/$RepoName" -ForegroundColor Green

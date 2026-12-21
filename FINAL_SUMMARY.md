@@ -67,3 +67,9 @@ To be completely transparent about our scope:
 1. **Future Fault-Tolerant Quantum Computers:** Exposed public keys — especially early Satoshi-era `P2PK` coins, reused addresses, and Taproot key-path outputs — will eventually need quantum-resistant protection before large-scale quantum hardware arrives.
 2. **Slow Upgrade & Migration Timeline:** Designing, auditing, activating, and migrating millions of wallets to post-quantum signatures will take years of community coordination and blockspace.
 3. **Everyday Wallet & Supply-Chain Security:** Weak RNGs, compromised apps, phishing, and poor seed-phrase backups remain the #1 real-world threat to Bitcoin users right now.
+
+---
+
+## 8. Complete Attack-Surface Breakdown
+
+Our expanded attack-surface analysis ([`research/attack_surface/ATTACK_METHODS_DATABASE.md`](research/attack_surface/ATTACK_METHODS_DATABASE.md) and [`research/attack_surface/ATTACK_SURFACE_CONCLUSION.md`](research/attack_surface/ATTACK_SURFACE_CONCLUSION.md)) catalogs **42 distinct attack methods** across **6 categories**: **23** have occurred in real life (all via weak randomness, implementation bugs, malware, phishing, physical theft, or supply-chain compromises), **8** are practical under specific conditions, **3** remain theoretical (including Shor's and Grover's quantum algorithms), **6** are computationally infeasible today, **1** is not demonstrated (AI recovering a properly generated private key), and **1** is unknown.

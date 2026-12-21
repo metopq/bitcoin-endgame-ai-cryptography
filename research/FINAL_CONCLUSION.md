@@ -161,6 +161,10 @@ Based on the [NIST Post-Quantum Cryptography standardization program](https://cs
 
 ---
 
+
+### Full Attack-Surface Taxonomy Integration
+- A dedicated 8-document taxonomy in [`attack_surface/ATTACK_METHODS_DATABASE.md`](attack_surface/ATTACK_METHODS_DATABASE.md) and [`attack_surface/ATTACK_SURFACE_CONCLUSION.md`](attack_surface/ATTACK_SURFACE_CONCLUSION.md) catalogs **42 distinct attack methods** across **6 broad categories**: `23` historically demonstrated, `8` practical under certain conditions, `3` theoretically possible, `6` computationally infeasible with current technology, `1` not demonstrated (direct AI key recovery), and `1` unknown — all verified programmatically by `tests/test_attack_surface.py` and `experiments/attack-surface-lab/run.py`.
+
 ## References
 
 1. Bitcoin Improvement Proposals (BIP32, BIP39, BIP44, BIP141, BIP340, BIP341, BIP342, BIP360): https://github.com/bitcoin/bips

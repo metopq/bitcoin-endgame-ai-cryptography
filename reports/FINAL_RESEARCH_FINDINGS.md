@@ -18,6 +18,8 @@
 
 ---
 
+| **Full attack surface (42 methods)** | Across **6 categories** and **42 individual methods**, `23` are historically demonstrated (exclusively RNG, ECDSA nonce, host/physical, human, or supply-chain failures), `8` are practical under specific conditions, `3` are theoretical, `6` are computationally infeasible, `1` is not demonstrated (direct AI key recovery), and `1` is unknown. | Programmatically verified in `research/attack_surface/ATTACK_METHODS_DATABASE.md`, `research/attack_surface/ATTACK_SURFACE_CONCLUSION.md`, `experiments/attack-surface-lab/run.py`, and `tests/test_attack_surface.py`. | **High** |
+
 ## Verification Notes
 
 - **Zero Fabricated Metrics:** Every quantitative figure in the table above is backed directly by either official cryptographic specifications (`bitcoin/bips`, `bitcoin/bitcoin`, `bitcoin-core/secp256k1`, `trezor/python-mnemonic`, `NIST PQC`) or deterministic Python verification scripts executed in this repository.

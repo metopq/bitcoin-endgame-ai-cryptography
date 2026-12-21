@@ -1,4 +1,4 @@
-﻿"""Repository-wide verification runner for bitcoin-endgame-ai-cryptography.
+"""Repository-wide verification runner for bitcoin-endgame-ai-cryptography.
 
 Automatically discovers and compiles every Python file, validates structured
 configuration and data files, checks required documentation and internal
@@ -66,12 +66,22 @@ REQUIRED_FILES = [
     "experiments/quantum-simulator/run.py",
     "experiments/ai-cryptanalysis/run.py",
     "experiments/post-quantum-comparison/run.py",
+    "experiments/attack-surface-lab/run.py",
     "simulators/bitcoin-security-dashboard/build.py",
     "simulators/bitcoin-security-dashboard/index.html",
     "data/research-references/verified_repositories.json",
     "data/vulnerability-database/historical_vulnerabilities.json",
     "reports/COMPLETE_FILE_AUDIT.md",
     "reports/FINAL_VERIFICATION_REPORT.md",
+    "experiments/attack-surface-lab/run.py",
+    "research/attack_surface/ATTACK_SURFACE_CONCLUSION.md",
+    "research/attack_surface/ATTACK_METHODS_DATABASE.md",
+    "research/attack_surface/06-mathematical-security-comparison.md",
+    "research/attack_surface/05-historical-wallet-vulnerabilities.md",
+    "research/attack_surface/04-ai-assisted-cryptanalysis.md",
+    "research/attack_surface/03-bitcoin-cryptographic-attacks.md",
+    "research/attack_surface/02-bip39-seed-phrase-compromise-methods.md",
+    "research/attack_surface/01-private-key-compromise-methods.md",
     "reports/EXECUTION_RESULTS.md",
     "POWERSHELL_GUIDE.md",
     "reports/FINAL_RESEARCH_FINDINGS.md",
@@ -95,6 +105,7 @@ EXPERIMENT_SCRIPTS = [
     "experiments/quantum-simulator/run.py",
     "experiments/ai-cryptanalysis/run.py",
     "experiments/post-quantum-comparison/run.py",
+    "experiments/attack-surface-lab/run.py",
 ]
 
 MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)")
@@ -150,7 +161,8 @@ def check_structured_files() -> list[str]:
 
     pyproject = ROOT / "pyproject.toml"
     try:
-        if tomllib is not None: tomllib.loads(pyproject.read_text(encoding="utf-8"))
+        if tomllib is not None:
+            tomllib.loads(pyproject.read_text(encoding="utf-8"))
     except Exception as exc:
         errors.append(f"Invalid TOML in pyproject.toml: {exc}")
 
@@ -218,7 +230,7 @@ def run_unit_tests() -> tuple[int, int, int, list[str]]:
 
 def main() -> int:
     print("=" * 72)
-    print("BITCOIN ENDGAME â€” AUTOMATED REPOSITORY VERIFICATION")
+    print("BITCOIN ENDGAME — AUTOMATED REPOSITORY VERIFICATION")
     print("=" * 72)
     print(f"Python: {sys.version.split()[0]}  |  Root: {ROOT}")
 
@@ -272,4 +284,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
