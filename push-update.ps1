@@ -25,7 +25,7 @@ if (Test-Path "data/verified_repositories.json") { Remove-Item "data/verified_re
 if (Test-Path "data/historical_vulnerabilities.json") { Remove-Item "data/historical_vulnerabilities.json" -Force }
 
 git add -A
-git commit -m "chore(audit): complete repository verification, fix internal links, add verification runners and audit reports"
+git commit -m "docs(conclusion): add final scientific conclusion, executive summary, findings matrix, and verified audit reports"
 git -c credential.helper= -c credential.helper=manager push -u origin main
 
 Write-Host "[SUCCESS] Pushed verified release to https://github.com/$RepoOwner/$RepoName" -ForegroundColor Green

@@ -69,6 +69,9 @@ REQUIRED_FILES = [
     "data/vulnerability-database/historical_vulnerabilities.json",
     "reports/COMPLETE_FILE_AUDIT.md",
     "reports/FINAL_VERIFICATION_REPORT.md",
+    "reports/FINAL_RESEARCH_FINDINGS.md",
+    "research/FINAL_CONCLUSION.md",
+    "FINAL_SUMMARY.md",
 ]
 
 MANDATORY_PRIMARY_URLS = [
