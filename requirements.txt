@@ -1,0 +1,5 @@
+# Core runtime requires zero third-party packages (Python 3.10+ stdlib only).
+# Optional pinned dependencies for regenerating plots or running extended dev checks:
+# matplotlib==3.9.2
+# numpy==2.1.3
+# pytest==8.3.4

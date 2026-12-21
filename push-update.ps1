@@ -19,7 +19,7 @@ if ((git remote) -contains "origin") {
 }
 
 git add -A
-git commit -m "feat: add 61-repo GitHub intelligence database, architecture spec, and alien-mind research README"
+git commit -m "feat: add 10-experiment Python cryptographic lab, interactive dashboard, and test suite"
 git -c credential.helper= -c credential.helper=manager push -u origin main
 
 Write-Host "[SUCCESS] Pushed to https://github.com/$RepoOwner/$RepoName" -ForegroundColor Green

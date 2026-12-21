@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitcoin Endgame — Interactive Cryptographic Research Dashboard</title>
+<style>
+  :root {
+    --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3;
+    --muted: #8b949e; --blue: #58a6ff; --green: #3fb950; --amber: #d29922; --red: #f85149; --purple: #bc8cff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header { padding: 24px 28px; border-bottom: 1px solid var(--border); background: #010409; }
+  h1 { margin: 0 0 6px; font-size: 1.65rem; }
+  .sub { color: var(--muted); font-size: 0.95rem; margin: 0; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 48px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  nav button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+  nav button.active { background: var(--blue); color: #010409; border-color: var(--blue); }
+  section { display: none; }
+  section.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+  .b-red { background: rgba(248,81,73,0.18); color: var(--red); }
+  .b-amber { background: rgba(210,153,34,0.18); color: var(--amber); }
+  .b-green { background: rgba(63,185,80,0.18); color: var(--green); }
+  .b-blue { background: rgba(88,166,255,0.18); color: var(--blue); }
+  input[type=search], select { background: #0d1117; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; width: 100%; max-width: 420px; margin-bottom: 12px; }
+  .bar-wrap { background: #0d1117; border-radius: 4px; height: 14px; overflow: hidden; min-width: 140px; }
+  .bar { height: 100%; background: linear-gradient(90deg, var(--blue), var(--purple)); }
+  a { color: var(--blue); text-decoration: none; }
+  footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BITCOIN ENDGAME — Cryptographic Research Dashboard</h1>
+  <p class="sub">Offline interactive laboratory: Entropy &bull; Key Exposure &bull; NIST PQC &bull; Historical Failures &bull; Future Threat Scenarios</p>
+</header>
+<main>
+  <nav id="tabs">
+    <button class="active" data-tab="threats">Future Threat Scenarios</button>
+    <button data-tab="entropy">Entropy Explorer</button>
+    <button data-tab="pqc">Post-Quantum Matrix</button>
+    <button data-tab="exposure">Address Exposure</button>
+    <button data-tab="vulns">Vulnerability DB</button>
+  </nav>
+
+  <section id="threats" class="active"><div class="card"><table id="tbl-threats"></table></div></section>
+  <section id="entropy"><div class="card"><table id="tbl-entropy"></table></div></section>
+  <section id="pqc"><div class="card"><table id="tbl-pqc"></table></div></section>
+  <section id="exposure"><div class="card"><table id="tbl-exposure"></table></div></section>
+  <section id="vulns">
+    <div class="card">
+      <input type="search" id="vuln-search" placeholder="Search CVEs, PRNG, nonce, Milk Sad, Randstorm, TPM...">
+      <table id="tbl-vulns"></table>
+    </div>
+  </section>
+
+  <footer>MIT License &bull; Copyright &copy; 2026 Rashid (@metopq) &bull; Strictly educational &amp; synthetic data only</footer>
+</main>
+<script>
+const DATA = {"entropy": [{"bits": 32, "log10_keyspace": 9.63, "grover_effective_bits": 16, "log10_years_1e9_hps": -6.87, "log10_years_1e12_hps": -9.87, "log10_years_1e18_hps": -15.87, "log10_years_1e21_hps": -18.87, "exceeds_universe_age_at_1e21": false}, {"bits": 64, "log10_keyspace": 19.27, "grover_effective_bits": 32, "log10_years_1e9_hps": 2.77, "log10_years_1e12_hps": -0.23, "log10_years_1e18_hps": -6.23, "log10_years_1e21_hps": -9.23, "exceeds_universe_age_at_1e21": false}, {"bits": 128, "log10_keyspace": 38.53, "grover_effective_bits": 64, "log10_years_1e9_hps": 22.03, "log10_years_1e12_hps": 19.03, "log10_years_1e18_hps": 13.03, "log10_years_1e21_hps": 10.03, "exceeds_universe_age_at_1e21": false}, {"bits": 256, "log10_keyspace": 77.06, "grover_effective_bits": 128, "log10_years_1e9_hps": 60.56, "log10_years_1e12_hps": 57.56, "log10_years_1e18_hps": 51.56, "log10_years_1e21_hps": 48.56, "exceeds_universe_age_at_1e21": true}], "exposure": [{"script_type": "P2PK", "pubkey_visible_before_spend": "YES", "quantum_exposure": "Long-Exposure (Unbounded Offline Window)"}, {"script_type": "P2PKH (Never Reused)", "pubkey_visible_before_spend": "NO (HASH160)", "quantum_exposure": "Short-Exposure (~10-min Mempool Window)"}, {"script_type": "P2PKH (Reused)", "pubkey_visible_before_spend": "YES (Previously Spent)", "quantum_exposure": "Long-Exposure (Unbounded Offline Window)"}, {"script_type": "P2WPKH (SegWit v0)", "pubkey_visible_before_spend": "NO (HASH160)", "quantum_exposure": "Short-Exposure (~10-min Mempool Window)"}, {"script_type": "P2TR (Taproot)", "pubkey_visible_before_spend": "YES (Tweaked x-only Q)", "quantum_exposure": "Long-Exposure (Unbounded Offline Window)"}, {"script_type": "P2MR (BIP-360 Draft)", "pubkey_visible_before_spend": "NO (Merkle Root Only)", "quantum_exposure": "Short-Exposure (Eliminates Key-Path Risk)"}], "pqc": [{"name": "BIP-340 Schnorr (Baseline)", "family": "ECC", "security_assumption": "ECDLP on secp256k1 (broken by Shor's algorithm)", "pubkey_bytes": 32, "sig_bytes": 64, "sig_bloat_vs_schnorr": 1.0, "exceeds_520b_script_limit": false, "max_txs_per_block": 8000, "max_tps": 13.33, "migration_days_100pct": 142.4, "migration_days_50pct": 284.7}, {"name": "ECDSA (Compressed DER)", "family": "ECC", "security_assumption": "ECDLP on secp256k1 (broken by Shor's algorithm)", "pubkey_bytes": 33, "sig_bytes": 72, "sig_bloat_vs_schnorr": 1.12, "exceeds_520b_script_limit": false, "max_txs_per_block": 7858, "max_tps": 13.1, "migration_days_100pct": 144.9, "migration_days_50pct": 289.9}, {"name": "FN-DSA-512 (FIPS 206 Draft)", "family": "NTRU Lattice", "security_assumption": "NTRU / Module-SIS lattice hardness (NIST quantum-resistant candidate)", "pubkey_bytes": 897, "sig_bytes": 666, "sig_bloat_vs_schnorr": 10.41, "exceeds_520b_script_limit": true, "max_txs_per_block": 2033, "max_tps": 3.39, "migration_days_100pct": 560.2, "migration_days_50pct": 1120.4}, {"name": "FN-DSA-1024 (FIPS 206 Draft)", "family": "NTRU Lattice", "security_assumption": "NTRU / Module-SIS lattice hardness (NIST quantum-resistant candidate)", "pubkey_bytes": 1793, "sig_bytes": 1280, "sig_bloat_vs_schnorr": 20.0, "exceeds_520b_script_limit": true, "max_txs_per_block": 1150, "max_tps": 1.92, "migration_days_100pct": 990.3, "migration_days_50pct": 1980.7}, {"name": "ML-DSA-44 (FIPS 204)", "family": "Module Lattice", "security_assumption": "Module-LWE / Module-SIS (NIST FIPS 204 standard)", "pubkey_bytes": 1312, "sig_bytes": 2420, "sig_bloat_vs_schnorr": 37.81, "exceeds_520b_script_limit": true, "max_txs_per_block": 967, "max_tps": 1.61, "migration_days_100pct": 1177.8, "migration_days_50pct": 2355.5}, {"name": "ML-DSA-65 (FIPS 204)", "family": "Module Lattice", "security_assumption": "Module-LWE / Module-SIS (NIST FIPS 204 standard)", "pubkey_bytes": 1952, "sig_bytes": 3309, "sig_bloat_vs_schnorr": 51.7, "exceeds_520b_script_limit": true, "max_txs_per_block": 706, "max_tps": 1.18, "migration_days_100pct": 1613.2, "migration_days_50pct": 3226.3}, {"name": "ML-DSA-87 (FIPS 204)", "family": "Module Lattice", "security_assumption": "Module-LWE / Module-SIS (NIST FIPS 204 standard)", "pubkey_bytes": 2592, "sig_bytes": 4627, "sig_bloat_vs_schnorr": 72.3, "exceeds_520b_script_limit": true, "max_txs_per_block": 524, "max_tps": 0.87, "migration_days_100pct": 2173.5, "migration_days_50pct": 4346.9}, {"name": "SLH-DSA-128s (FIPS 205)", "family": "Hash-Based", "security_assumption": "Hash preimage & collision resistance only (NIST FIPS 205 standard)", "pubkey_bytes": 32, "sig_bytes": 7856, "sig_bloat_vs_schnorr": 122.75, "exceeds_520b_script_limit": true, "max_txs_per_block": 482, "max_tps": 0.8, "migration_days_100pct": 2362.8, "migration_days_50pct": 4725.7}, {"name": "SLH-DSA-128f (FIPS 205)", "family": "Hash-Based", "security_assumption": "Hash preimage & collision resistance only (NIST FIPS 205 standard)", "pubkey_bytes": 32, "sig_bytes": 17088, "sig_bloat_vs_schnorr": 267.0, "exceeds_520b_script_limit": true, "max_txs_per_block": 228, "max_tps": 0.38, "migration_days_100pct": 4995.1, "migration_days_50pct": 9990.3}, {"name": "SLH-DSA-256f (FIPS 205)", "family": "Hash-Based", "security_assumption": "Hash preimage & collision resistance only (NIST FIPS 205 standard)", "pubkey_bytes": 64, "sig_bytes": 49856, "sig_bloat_vs_schnorr": 779.0, "exceeds_520b_script_limit": true, "max_txs_per_block": 79, "max_tps": 0.13, "migration_days_100pct": 14416.3, "migration_days_50pct": 28832.6}], "vulns": [{"id": "VULN-01", "name": "Sony PS3 ECDSA Constant Nonce", "date": "2010-12", "cve": null, "technology": "PlayStation 3 Firmware Signing (ECDSA)", "category": "Nonce Reuse", "root_cause": "Identical constant nonce k reused across every ECDSA signature.", "math_explanation": "Given (r, s1) for z1 and (r, s2) for z2 with same k: k = (z1 - z2) * (s1 - s2)^-1 mod n; private key d = (s1 * k - z1) * r^-1 mod n.", "consequences": "Permanent compromise of Sony's PS3 master signing key.", "source_url": "https://www.spark.money/glossary/nonce-reuse"}, {"id": "VULN-02", "name": "Android Java SecureRandom PRNG Flaw", "date": "2013-08-11", "cve": "CVE-2013-7372", "technology": "Android < 4.4 Bitcoin Wallets (Bitcoin Wallet, Blockchain.info, BitcoinSpinner, Mycelium)", "category": "Weak PRNG / Nonce Reuse", "root_cause": "Apache Harmony SHA1PRNG_SecureRandomImpl used an incorrect buffer offset when unseeded, causing ECDSA nonce k collisions.", "math_explanation": "Identical nonce k produces identical signature r = (kG)_x mod n, allowing direct algebraic recovery of private key d from two transactions.", "consequences": "~55.82 BTC stolen before urgent key rotation alerts.", "source_url": "https://nvd.nist.gov/vuln/detail/cve-2013-7372"}, {"id": "VULN-03", "name": "Blockchain.info Web Wallet RNG Bug", "date": "2014-12-08", "cve": null, "technology": "Blockchain.info Web Wallet", "category": "Weak PRNG / Nonce Reuse", "root_cause": "Faulty web-wallet deployment (~2.5-hour window) generated predictable/repeated ECDSA nonces.", "math_explanation": "Repeated r values across distinct sighashes z1 != z2 leak k and d algebraically modulo n.", "consequences": "White-hat johoe rescued ~255-800+ BTC reported across outlets; ~106 BTC reportedly taken by others.", "source_url": "https://www.dataclinic.co.uk/bitcoin-nonce-reuse/"}, {"id": "VULN-04", "name": "Brainwallet Cracking (Brainflayer)", "date": "2015-08", "cve": null, "technology": "Human-Chosen Passphrase Bitcoin Wallets", "category": "Low Entropy", "root_cause": "Passphrases derived directly via fast unsalted SHA-256(passphrase) without memory-hard stretching.", "math_explanation": "Human language entropy is far below 128 bits; ~100B SHA-256 guesses/sec exhausts large corpora in seconds.", "consequences": "DEF CON 23 demo accidentally recovered 250 BTC from one user; pervasive draining of human-chosen keys.", "source_url": "https://rya.nc/files/measuring_the_use_and_abuse_of_brain_wallets.pdf"}, {"id": "VULN-05", "name": "OpenSSL Explicit-Curve Timing Attack", "date": "2019-09-10", "cve": "CVE-2019-1547", "technology": "OpenSSL 1.0.2-1.0.2s, 1.1.0-1.1.0k, 1.1.1-1.1.1c", "category": "Side-Channel (Timing)", "root_cause": "Explicit EC group parameters lacking cofactor triggered fallback to non-constant-time ECDSA paths.", "math_explanation": "Timing leakage reveals partial bits of ephemeral nonce k, enabling key recovery via lattice reduction.", "consequences": "Remote timing full key recovery where explicit curve parameters were accepted; fixed in 1.1.1d.", "source_url": "https://www.cve.org/CVERecord?id=CVE-2019-1547"}, {"id": "VULN-06", "name": "Minerva ECDSA Timing Attack", "date": "2019", "cve": null, "technology": "JavaCard Smart Cards & Multiple Crypto Libraries", "category": "Side-Channel (Timing -> HNP)", "root_cause": "Non-constant-time scalar multiplication leaked the bit-length (leading zero bits) of nonce k.", "math_explanation": "Partial nonce inequalities map to the Hidden Number Problem (HNP), solved in polynomial time via LLL/CVP lattice basis reduction.", "consequences": "Full private-key recovery demonstrated in 10,000-25,000 signatures.", "source_url": "https://minerva.crocs.fi.muni.cz/"}, {"id": "VULN-07", "name": "TPM-Fail Timing & Lattice Attack", "date": "2019-11", "cve": "CVE-2019-11090", "technology": "Intel fTPM & STMicro ST33TPHF2ESPI TPM 2.0", "category": "Hardware Side-Channel (HNP)", "root_cause": "Variable-time ECDSA/ECSchnorr scalar multiplication inside certified TPM 2.0 hardware.", "math_explanation": "Leading-zero nonce leakage yields linear modular inequalities solved via lattice HNP.", "consequences": "Key recovery in ~1,300 sigs (<2 min) on Intel fTPM and ~40,000 sigs on STMicro TPM.", "source_url": "https://files.usenix.org/s3fs-public/cdn/sec20-moghimi-tpm.pdf"}, {"id": "VULN-08", "name": "Trust Wallet Browser Extension (MT19937)", "date": "2023-04-22", "cve": "CVE-2023-31290", "technology": "Trust Wallet Core < 3.1.1 / Extension 0.0.172-0.0.182", "category": "Weak PRNG", "root_cause": "Non-cryptographic std::mt19937 seeded with 32-bit std::random_device{}() and masked to LSB 8 bits (& 0xFF).", "math_explanation": "Effective keyspace collapsed from 2^128 to 2^32 (4.29B) possible 12-word mnemonics.", "consequences": "~$170,000 USD stolen (reimbursed by Trust Wallet); $100K bounty awarded to Ledger Donjon.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-31290"}, {"id": "VULN-09", "name": "Libbitcoin Explorer 'Milk Sad'", "date": "2023-08-08", "cve": "CVE-2023-39910", "technology": "Libbitcoin Explorer (bx seed) 3.0.0-3.6.0", "category": "Weak PRNG", "root_cause": "std::mt19937 seeded with 32-bit high_resolution_clock::now(), truncating MSB 8 bits regardless of -b 256 flag.", "math_explanation": "Only 2^32 = 4,294,967,296 possible seeds exist, searchable on a single GPU in seconds.", "consequences": ">2,600 BTC wallets identified; >$900,000 USD stolen across 8 chains.", "source_url": "https://milksad.info/disclosure.html"}, {"id": "VULN-10", "name": "Randstorm (BitcoinJS 2011-2015)", "date": "2023-11", "cve": null, "technology": "BitcoinJS / JSBN Web Wallets (2011-2015)", "category": "Silent PRNG Fallback", "root_cause": "Relied on legacy window.crypto.random; silently fell back to non-cryptographic Math.random() (e.g., V8 MWC1616).", "math_explanation": "MWC1616 state space is vastly smaller than 2^128 and partially predictable from browser timing.", "consequences": "Affected 2011-2015 web wallets including BitAddress, BitGo, Blockchain.info, BrainWallet, CoinKite.", "source_url": "https://www.kaspersky.com/blog/vulnerability-in-hot-cryptowallets-from-2011-2015/49943/"}, {"id": "VULN-11", "name": "Dark Skippy Hardware Nonce Exfiltration", "date": "2024-08", "cve": null, "technology": "Compromised Hardware Wallet Firmware (Schnorr/ECDSA)", "category": "Covert Channel", "root_cause": "Malicious firmware embeds 16 bytes of a 12-word BIP-39 seed across 2 Schnorr nonces (8 bytes each).", "math_explanation": "Attacker reads public nonces R1, R2 from mempool and solves Pollard's Kangaroo over 2^64-bounded chunks (or smaller) on consumer hardware.", "consequences": "Not observed in the wild; demonstrates supply-chain risk requiring anti-exfil signing and multi-vendor multisig.", "source_url": "https://darkskippy.com/"}], "scenarios": [{"vector": "Wallet Implementation / PRNG / Nonce Bugs", "status": "PROVEN", "severity": "CRITICAL", "horizon": "Active Today (2010\u20132026+)", "summary": "100% of historical Bitcoin cryptographic losses came from weak PRNGs, nonce reuse, brainwallets, or side channels."}, {"vector": "AI Automated Vulnerability Discovery", "status": "PROVEN", "severity": "HIGH", "horizon": "Immediate (2024\u20132026+)", "summary": "Autonomous agents (Big Sleep, Codex Security, Claude Mythos) find real 0-days faster than maintainers patch firmware."}, {"vector": "AI Cryptanalysis of Full-Round Primitives", "status": "DEMONSTRATED (reduced-round only)", "severity": "LOW", "horizon": "Unknown / No Known Path", "summary": "Zero attacks break full 64-round SHA-256 or secp256k1 ECDLP; avalanche flattens gradient landscapes."}, {"vector": "Quantum Shor's Algorithm (ECDLP)", "status": "THEORETICAL", "severity": "EXISTENTIAL (Long-Term)", "horizon": "2030s\u20132040s (Hardware-Gated)", "summary": "Late-2026 hardware (48 logical qubits) is 25x\u201349x short of <=1,200\u20132,330 logical qubits; 6.26M+ BTC exposed long-term."}, {"vector": "Quantum Grover's Algorithm (SHA-256)", "status": "THEORETICAL", "severity": "NEGLIGIBLE", "horizon": "Impractical (Sequential Depth)", "summary": "Quadratic-only speedup (2^256 -> 2^128 sequential ops) with massive QEC overhead."}]};
+
+document.querySelectorAll('#tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#tabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+function badgeClass(sev) {
+  if (/CRITICAL|EXISTENTIAL/.test(sev)) return 'b-red';
+  if (/HIGH/.test(sev)) return 'b-amber';
+  if (/LOW|NEGLIGIBLE/.test(sev)) return 'b-green';
+  return 'b-blue';
+}
+
+document.getElementById('tbl-threats').innerHTML =
+  '<thead><tr><th>Threat Vector</th><th>Status</th><th>Severity</th><th>Horizon</th><th>Evidence Summary</th></tr></thead><tbody>' +
+  DATA.scenarios.map(s => `<tr><td><strong>${s.vector}</strong></td><td><span class="badge b-blue">${s.status}</span></td><td><span class="badge ${badgeClass(s.severity)}">${s.severity}</span></td><td>${s.horizon}</td><td>${s.summary}</td></tr>`).join('') +
+  '</tbody>';
+
+document.getElementById('tbl-entropy').innerHTML =
+  '<thead><tr><th>Bits</th><th>log10(Space)</th><th>Grover Bits</th><th>log10 yrs @ 1e9</th><th>log10 yrs @ 1e12</th><th>log10 yrs @ 1e21</th><th>Relative Scale</th></tr></thead><tbody>' +
+  DATA.entropy.map(r => `<tr><td><strong>${r.bits}-bit</strong></td><td>${r.log10_keyspace}</td><td>${r.grover_effective_bits}</td><td>${r.log10_years_1e9_hps}</td><td>${r.log10_years_1e12_hps}</td><td>${r.log10_years_1e21_hps}</td><td><div class="bar-wrap"><div class="bar" style="width:${Math.min(100, (r.bits/256)*100)}%"></div></div></td></tr>`).join('') +
+  '</tbody>';
+
+document.getElementById('tbl-pqc').innerHTML =
+  '<thead><tr><th>Scheme</th><th>Family</th><th>PK (B)</th><th>Sig (B)</th><th>Bloat</th><th>&gt;520B Cap?</th><th>Max TPS</th><th>100% Migration (Days)</th></tr></thead><tbody>' +
+  DATA.pqc.map(p => `<tr><td><strong>${p.name}</strong></td><td>${p.family}</td><td>${p.pubkey_bytes.toLocaleString()}</td><td>${p.sig_bytes.toLocaleString()}</td><td>${p.sig_bloat_vs_schnorr}x</td><td><span class="badge ${p.exceeds_520b_script_limit ? 'b-red' : 'b-green'}">${p.exceeds_520b_script_limit ? 'YES' : 'NO'}</span></td><td>${p.max_tps}</td><td>${p.migration_days_100pct.toLocaleString()}</td></tr>`).join('') +
+  '</tbody>';
+
+document.getElementById('tbl-exposure').innerHTML =
+  '<thead><tr><th>Output Script Type</th><th>Pubkey Visible Before Spend?</th><th>Quantum Attack Window</th></tr></thead><tbody>' +
+  DATA.exposure.map(e => `<tr><td><strong>${e.script_type}</strong></td><td>${e.pubkey_visible_before_spend}</td><td>${e.quantum_exposure}</td></tr>`).join('') +
+  '</tbody>';
+
+function renderVulns(filterText) {
+  const q = (filterText || '').trim().toLowerCase();
+  const rows = DATA.vulns.filter(v => !q || JSON.stringify(v).toLowerCase().includes(q));
+  document.getElementById('tbl-vulns').innerHTML =
+    '<thead><tr><th>Date</th><th>Incident</th><th>CVE</th><th>Category</th><th>Root Cause</th><th>Source</th></tr></thead><tbody>' +
+    rows.map(v => `<tr><td>${v.date}</td><td><strong>${v.name}</strong></td><td><code>${v.cve || '—'}</code></td><td><span class="badge b-amber">${v.category}</span></td><td>${v.root_cause}</td><td><a href="${v.source_url}" target="_blank" rel="noopener">Link</a></td></tr>`).join('') +
+    '</tbody>';
+}
+renderVulns('');
+document.getElementById('vuln-search').addEventListener('input', e => renderVulns(e.target.value));
+</script>
+</body>
+</html>
