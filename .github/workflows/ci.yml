@@ -22,21 +22,17 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Run secp256k1 & nonce-reuse mathematical verification
-        run: python3 experiments/secp256k1_math.py
-
-      - name: Run BIP-39 entropy & formula validators
+      - name: Run all cryptographic & repository intelligence experiments
         run: |
+          python3 experiments/secp256k1_math.py
           python3 experiments/bip39_entropy_audit.py
           python3 experiments/bip39_math_validator.py
-
-      - name: Run search-space, toy curve, hash & quantum math labs
-        run: |
           python3 experiments/search_space_calculator.py
           python3 experiments/toy_elliptic_curve.py
           python3 experiments/hash_security_lab.py
           python3 experiments/quantum_math_lab.py
           python3 experiments/quantum_migration_model.py
+          python3 experiments/repo_intelligence_audit.py
 
       - name: Run full unittest suite
         run: python3 -m unittest discover -s tests -v

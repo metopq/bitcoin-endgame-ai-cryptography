@@ -152,5 +152,18 @@ class TestToyCurveHashAndQuantum(unittest.TestCase):
         )
 
 
+
+class TestRepositoryIntelligence(unittest.TestCase):
+    def test_verified_github_landscape_50plus(self) -> None:
+        from experiments.repo_intelligence_audit import load_verified_repos, summarize_landscape
+        repos = load_verified_repos()
+        summary = summarize_landscape(repos)
+        self.assertGreaterEqual(summary["total_repos"], 50)
+        self.assertEqual(summary["unique_urls"], summary["total_repos"])
+        self.assertGreater(summary["total_stars"], 100000)
+        for r in repos:
+            self.assertTrue(r["url"].startswith("https://github.com/"))
+
+
 if __name__ == "__main__":
     unittest.main()
