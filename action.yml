@@ -1,0 +1,41 @@
+﻿name: "Bitcoin Endgame Crypto Verifier"
+description: "Verify BIP39, secp256k1, SHA-256, PQC & 42-method attack-surface labs with zero external Python dependencies."
+author: "Rashid"
+
+branding:
+  icon: "shield"
+  color: "orange"
+
+inputs:
+  experiment:
+    description: "Educational lab to run (all, bip39, entropy, rng, ecc, quantum, ai, pqc, vulns, flow, dashboard)."
+    required: false
+    default: "all"
+  run-tests:
+    description: "Run full verify_all.py suite and automated unit/integrity tests (true/false)."
+    required: false
+    default: "true"
+
+outputs:
+  status:
+    description: "Verification status returned by the action (pass/fail)."
+    value: ${{ steps.verify.outputs.status }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Run Bitcoin Endgame verification suite
+      id: verify
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [ "${{ inputs.run-tests }}" = "true" ]; then
+          python3 "${{ github.action_path }}/verify_all.py"
+        fi
+        python3 "${{ github.action_path }}/endgame_lab/cli.py" --experiment "${{ inputs.experiment }}" > /dev/null
+        echo "status=pass" >> "$GITHUB_OUTPUT"
