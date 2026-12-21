@@ -18,7 +18,7 @@ from endgame_lab.entropy_visualizer import compare_entropy_levels
 from endgame_lab.pqc_comparison import build_comparison_rows
 from endgame_lab.vuln_database import load_database
 
-OUTPUT_HTML = Path(__file__).resolve().parent.parent / "dashboard" / "index.html"
+OUTPUT_HTML = Path(__file__).resolve().parent.parent / "simulators" / "bitcoin-security-dashboard" / "index.html"
 
 THREAT_SCENARIOS = [
     {

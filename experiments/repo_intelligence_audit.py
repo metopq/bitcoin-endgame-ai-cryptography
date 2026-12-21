@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, List
 
-DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "verified_repositories.json"
+DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "research-references" / "verified_repositories.json"
 
 
 def load_verified_repos(path: Path = DATA_PATH) -> List[Dict[str, Any]]:

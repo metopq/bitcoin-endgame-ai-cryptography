@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List
 
-DB_PATH = Path(__file__).resolve().parent.parent / "data" / "historical_vulnerabilities.json"
+DB_PATH = Path(__file__).resolve().parent.parent / "data" / "vulnerability-database" / "historical_vulnerabilities.json"
 
 
 def load_database(path: Path = DB_PATH) -> List[Dict[str, Any]]:
