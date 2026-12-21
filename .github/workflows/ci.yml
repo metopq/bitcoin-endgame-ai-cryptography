@@ -1,0 +1,35 @@
+name: Stage 1 Cryptographic Verification CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: [ "3.10", "3.11", "3.12" ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run secp256k1 & nonce-reuse mathematical verification
+        run: python3 experiments/secp256k1_math.py
+
+      - name: Run BIP-39 entropy & Landauer bound audit
+        run: python3 experiments/bip39_entropy_audit.py
+
+      - name: Run quantum & NIST PQC migration model
+        run: python3 experiments/quantum_migration_model.py
+
+      - name: Run full unittest suite
+        run: python3 -m unittest discover -s tests -v
