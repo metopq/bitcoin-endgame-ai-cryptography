@@ -69,6 +69,8 @@ REQUIRED_FILES = [
     "data/vulnerability-database/historical_vulnerabilities.json",
     "reports/COMPLETE_FILE_AUDIT.md",
     "reports/FINAL_VERIFICATION_REPORT.md",
+    "reports/EXECUTION_RESULTS.md",
+    "POWERSHELL_GUIDE.md",
     "reports/FINAL_RESEARCH_FINDINGS.md",
     "research/FINAL_CONCLUSION.md",
     "FINAL_SUMMARY.md",
@@ -119,6 +121,19 @@ def compile_all_python(py_files: list[Path]) -> list[str]:
             errors.append(f"Compile error in {path.relative_to(ROOT)}: {exc}")
     return errors
 
+
+
+def check_ps1_ascii() -> list[str]:
+    """Ensure all PowerShell scripts are pure ASCII for Windows PowerShell 5.1 safety."""
+    errors: list[str] = []
+    for ps1 in sorted(ROOT.rglob("*.ps1")):
+        if ".git" in ps1.parts or ".venv" in ps1.parts:
+            continue
+        try:
+            ps1.read_text(encoding="utf-8").encode("ascii")
+        except UnicodeEncodeError as exc:
+            errors.append(f"Non-ASCII character in {ps1.relative_to(ROOT)}: {exc}")
+    return errors
 
 def check_structured_files() -> list[str]:
     errors: list[str] = []
@@ -213,7 +228,7 @@ def main() -> int:
     print(f"      -> {'PASS' if not compile_errors else 'FAIL'} ({len(py_files)} checked, {len(compile_errors)} errors)")
 
     print("\n[2/5] Checking required files, JSON, and TOML...")
-    struct_errors = check_required_files() + check_structured_files()
+    struct_errors = check_required_files() + check_structured_files() + check_ps1_ascii()
     all_errors.extend(struct_errors)
     print(f"      -> {'PASS' if not struct_errors else 'FAIL'} ({len(struct_errors)} issues)")
 

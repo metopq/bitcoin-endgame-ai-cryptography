@@ -2,28 +2,61 @@ $ErrorActionPreference = "Stop"
 
 Write-Host "=== Running All Bitcoin Endgame Educational Laboratories ===" -ForegroundColor Cyan
 
-$pyExe = if (Test-Path ".\.venv\Scripts\python.exe") { ".\.venv\Scripts\python.exe" } else { "python" }
-
-Write-Host "`n[1/3] Running unified CLI across all 10 educational laboratories..." -ForegroundColor Cyan
-& $pyExe -m endgame_lab.cli --experiment all
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "[FAIL] Unified CLI failed with exit code $LASTEXITCODE" -ForegroundColor Red
-    exit $LASTEXITCODE
+function Get-PythonExe {
+    if (Test-Path ".\.venv\Scripts\python.exe") {
+        return (Resolve-Path ".\.venv\Scripts\python.exe").Path
+    }
+    foreach ($name in @("py", "python", "python3")) {
+        $cmds = Get-Command $name -All -ErrorAction SilentlyContinue
+        foreach ($c in $cmds) {
+            if ($c.Source -and ($c.Source -notlike "*\Microsoft\WindowsApps\*")) {
+                return $c.Source
+            }
+        }
+    }
+    return $null
 }
 
-Write-Host "`n[2/3] Rebuilding standalone Bitcoin Security Dashboard..." -ForegroundColor Cyan
-& $pyExe simulators\bitcoin-security-dashboard\build.py
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "[FAIL] Dashboard build failed with exit code $LASTEXITCODE" -ForegroundColor Red
-    exit $LASTEXITCODE
+$pyExe = Get-PythonExe
+if (-not $pyExe) {
+    Write-Host "[FAIL] Python 3.10+ not found. Run winget install -e --id Python.Python.3.12 then .\setup.ps1" -ForegroundColor Red
+    exit 1
 }
 
-Write-Host "`n[3/3] Running automated repository verification..." -ForegroundColor Cyan
-& $pyExe verify_all.py
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "[FAIL] Repository verification failed with exit code $LASTEXITCODE" -ForegroundColor Red
-    exit $LASTEXITCODE
+function Invoke-Py {
+    param([string[]]$PyArgs)
+    if ((Split-Path $pyExe -Leaf) -ieq "py.exe") {
+        & $pyExe -3 @PyArgs
+    } else {
+        & $pyExe @PyArgs
+    }
+    return $LASTEXITCODE
 }
 
-Write-Host "`n[PASS] All laboratories, dashboard build, and verification checks completed." -ForegroundColor Green
+Write-Host ""
+Write-Host "[1/3] Running unified CLI across all 10 educational laboratories..." -ForegroundColor Cyan
+$rc = Invoke-Py @("-m", "endgame_lab.cli", "--experiment", "all")
+if ($rc -ne 0) {
+    Write-Host "[FAIL] Unified CLI failed with exit code $rc" -ForegroundColor Red
+    exit $rc
+}
+
+Write-Host ""
+Write-Host "[2/3] Rebuilding standalone Bitcoin Security Dashboard..." -ForegroundColor Cyan
+$rc = Invoke-Py @("simulators\bitcoin-security-dashboard\build.py")
+if ($rc -ne 0) {
+    Write-Host "[FAIL] Dashboard build failed with exit code $rc" -ForegroundColor Red
+    exit $rc
+}
+
+Write-Host ""
+Write-Host "[3/3] Running automated repository verification..." -ForegroundColor Cyan
+$rc = Invoke-Py @("verify_all.py")
+if ($rc -ne 0) {
+    Write-Host "[FAIL] Repository verification failed with exit code $rc" -ForegroundColor Red
+    exit $rc
+}
+
+Write-Host ""
+Write-Host "[PASS] All laboratories, dashboard build, and verification checks completed." -ForegroundColor Green
 exit 0
