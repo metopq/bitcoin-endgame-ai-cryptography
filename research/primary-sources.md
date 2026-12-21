@@ -28,7 +28,7 @@ Every constant, algorithm, and specification in this project was audited directl
   - [`src/crypto/sha256.cpp`](https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/crypto/sha256.cpp): `CSHA256` with FIPS 180-4 IVs (`0x6a09e667ul`..`0x5be0cd19ul`), 64 round constants (`0x428a2f98ul`..`0xc67178f2ul`), hardware acceleration (`USE_SSE4`, `USE_AVX2`, `USE_SHANI`).
   - [`src/crypto/ripemd160.cpp`](https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/crypto/ripemd160.cpp): `CRIPEMD160` dual-line compression (`f1`–`f5`, `R11`–`R51`, `R12`–`R52`), IV starting `0x67452301ul`.
   - [`src/pubkey.cpp`](https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/pubkey.cpp): `CPubKey` (`Verify`, `RecoverCompact`, `Derive`, `CheckLowS`) and `XOnlyPubKey` (`NUMS_H`, `VerifySchnorr`, `ComputeTapTweakHash`, `CheckTapTweak`, `CreateTapTweak`).
-  - *Audit Note:* `src/script/interpreter.cpp` exceeded single-chunk sandbox read limits (`IncompleteRead` at 49,152 bytes) and is logged in [`09_research_gap_analysis.md`](09_research_gap_analysis.md) for local full-file inspection in follow-on analysis.
+  - *Audit Note:* `src/script/interpreter.cpp` exceeded single-chunk sandbox read limits (`IncompleteRead` at 49,152 bytes) and is logged in [`../docs/post-quantum-bitcoin.md`](../docs/post-quantum-bitcoin.md) for local full-file inspection in follow-on analysis.
 
 ---
 

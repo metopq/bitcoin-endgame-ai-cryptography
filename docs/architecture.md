@@ -1,6 +1,6 @@
 # 20 — Source-Code Analysis, Competitive Matrix & Unified Architecture Specification
 
-This report synthesizes our live audit of **61 verified GitHub repositories** (`docs/19_global_github_landscape.md`, `data/verified_repositories.json`) and specifies the Python technical architecture for **`bitcoin-endgame-ai-cryptography`**.
+This report synthesizes our live audit of **61 verified GitHub repositories** (`research/github-landscape.md`, `data/research-references/verified_repositories.json`) and specifies the Python technical architecture for **`bitcoin-endgame-ai-cryptography`**.
 
 ---
 

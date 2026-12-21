@@ -138,4 +138,4 @@
 ## Additional Official Standards Portal (Non-GitHub)
 - **NIST Post-Quantum Cryptography Project:** [`https://csrc.nist.gov/projects/post-quantum-cryptography`](https://csrc.nist.gov/projects/post-quantum-cryptography) — Official standards hub for `FIPS 203` (`ML-KEM`), `FIPS 204` (`ML-DSA`), `FIPS 205` (`SLH-DSA`), `NIST IR 8545` (`HQC`), and draft `FIPS 206` (`FN-DSA`).
 
-*Machine-readable dataset saved at [`data/verified_repositories.json`](../data/verified_repositories.json).*
+*Machine-readable dataset saved at [`data/verified_repositories.json`](../data/research-references/verified_repositories.json).*

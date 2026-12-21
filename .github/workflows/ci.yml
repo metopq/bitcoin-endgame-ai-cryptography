@@ -22,8 +22,8 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Run full independent audit & reproducibility script
-        run: python3 scripts/verify_all.py
+      - name: Run root automated repository verification
+        run: python3 verify_all.py
 
       - name: Run unified CLI across all 10 educational labs
         run: python3 -m endgame_lab.cli --experiment all

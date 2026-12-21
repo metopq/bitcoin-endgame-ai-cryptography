@@ -47,7 +47,7 @@ $$E(\mathbb{F}_p): \quad y^2 \equiv x^3 + 7 \pmod{p}$$
 Given a private scalar $d \in [1, n-1]$ and public point $Q = d \cdot G$, computing $Q$ from $d$ takes $O(\log n)$ point operations via double-and-add (or constant-time signed-comb tables in `libsecp256k1`), whereas recovering $d$ from $(G, Q)$ is the **ECDLP**.
 - **Classical Complexity:** Best known generic algorithm is Pollard's rho, requiring $\approx \sqrt{\pi n / 2} \approx 2^{128}$ group operations.
 - **GLV Endomorphism (`secp256k1` specialty):** Because $a = 0$ and $p \equiv 1 \pmod 3$, `secp256k1` admits an efficiently computable endomorphism $\phi(x, y) = (\beta x \bmod p, y) = \lambda \cdot (x, y)$, where $\lambda^3 \equiv 1 \pmod n$ and $\beta^3 \equiv 1 \pmod p$. `libsecp256k1` uses this to accelerate verification by ~30% via 2-dimensional scalar decomposition ($n = a^2 + ab + b^2$). For attackers, GLV plus point negation reduces Pollard's rho by at most a factor of $\sqrt{6} \approx 2.45$ (~1.3 bits), leaving ~126.7-bit classical security.
-- **Quantum Complexity:** Broken in polynomial time by **Shor's algorithm** (`[THEORETICAL]`; see [`04_quantum_threat_assessment.md`](04_quantum_threat_assessment.md)).
+- **Quantum Complexity:** Broken in polynomial time by **Shor's algorithm** (`[THEORETICAL]`; see [`quantum-threat.md`](quantum-threat.md)).
 
 ### 2.3 Constant-Time Hardening in `libsecp256k1`
 - Zero runtime heap allocation, zero floating-point arithmetic.
