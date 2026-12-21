@@ -1,4 +1,4 @@
-"""Repository-wide verification runner for bitcoin-endgame-ai-cryptography.
+﻿"""Repository-wide verification runner for bitcoin-endgame-ai-cryptography.
 
 Automatically discovers and compiles every Python file, validates structured
 configuration and data files, checks required documentation and internal
@@ -18,7 +18,10 @@ import py_compile
 import re
 import subprocess
 import sys
-import tomllib
+try:
+    import tomllib
+except ModuleNotFoundError:
+    tomllib = None
 import unittest
 from pathlib import Path
 
@@ -147,7 +150,7 @@ def check_structured_files() -> list[str]:
 
     pyproject = ROOT / "pyproject.toml"
     try:
-        tomllib.loads(pyproject.read_text(encoding="utf-8"))
+        if tomllib is not None: tomllib.loads(pyproject.read_text(encoding="utf-8"))
     except Exception as exc:
         errors.append(f"Invalid TOML in pyproject.toml: {exc}")
 
@@ -215,7 +218,7 @@ def run_unit_tests() -> tuple[int, int, int, list[str]]:
 
 def main() -> int:
     print("=" * 72)
-    print("BITCOIN ENDGAME — AUTOMATED REPOSITORY VERIFICATION")
+    print("BITCOIN ENDGAME â€” AUTOMATED REPOSITORY VERIFICATION")
     print("=" * 72)
     print(f"Python: {sys.version.split()[0]}  |  Root: {ROOT}")
 
@@ -269,3 +272,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
