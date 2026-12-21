@@ -26,9 +26,9 @@ if (-not $pyExe) {
 function Invoke-Py {
     param([string[]]$PyArgs)
     if ((Split-Path $pyExe -Leaf) -ieq "py.exe") {
-        & $pyExe -3 @PyArgs
+        & $pyExe -3 @PyArgs | Out-Host
     } else {
-        & $pyExe @PyArgs
+        & $pyExe @PyArgs | Out-Host
     }
     return $LASTEXITCODE
 }
